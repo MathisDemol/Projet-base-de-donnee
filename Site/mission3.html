@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE HTML/BD</title>
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">SAE HTML/BD</a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li class="actuel"><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="window">
+            <h2>Mission 3</h2>
+            <h3>Contexte de l'analyse des données de KDou nouvelle version avec le langage SQL:</h3>
+            <p>Dans cette troisième mission,
+                l’objectif est d’exploiter la nouvelle version de la base de données de l’entreprise KDou
+                afin de produire des indicateurs calculés pertinents. Les évolutions apportées à la base
+                comme la mise en place d’un réseau de clients partenaires, la structuration des pays fournisseurs ou encore l’intégration du prix de vente calculé à partir des coûts d’achat
+                offrent de nouvelles possibilités d’analyse.
+                À partir de ces données enrichies,
+                nous devons formuler, interpréter et construire plusieurs requêtes SQL
+                permettant de répondre à des problématiques concrètes :
+                suivi du chiffre d’affaires, analyse de l’offre, impact des fournisseurs internationaux ou encore étude des relations entre clients
+                dans but de rendre KDou plus écologique.</p>
+            <h3>Présentation d’indicateurs intéressants:</h3>
+            <h5>Premier indicateur</h5>
+            <p>Nous cherchons pour chaque client le nombre de produit qui ont le même pays que le fournisseur.
+                Cela nous permet de voir les clients qui commande des produits dans le même pays qu’eux.<br><br>
+                Nous avons obtenu le resultat suivant :</p>
+            <div class="image">
+                <img src="assets/Image/meme_pays.png" alt="Tableau des nombre de produit avec le même pays client fournisseur" >
+            </div>
+            <p><br>
+                Nous pouvons voir qu’au maximum 18 produits viennent du même endroit que le client. Cela veut
+                dire que sur ce produit le coût carbonique du trajet est très faible.<br>
+                On joint chaque client avec leur commande et leur produit. On prend que les produits qui ont le
+                même pays que leur client. Nous regroupons par chaque société.<br>
+                Voici le code associé :
+            </p>
+            <pre><code>
+                SELECT CL.CodeCli,CL.Societe, P.PaysFR, count(*) AS [Total produit même pays]
+                FROM (Clientele AS CL INNER JOIN Pays AS P ON CL.NoPays = P.NoPays )
+                INNER JOIN ( Commande AS CO
+                INNER JOIN ( DetailCommande AS DC
+                INNER JOIN ( Produit AS PR INNER JOIN Fournisseur AS F ON PR.NoFour = F.NoFour ) ON
+                DC.[Réf produit] = PR.RefProd ) ON CO.[N° commande] = DC.[N° commande] ) ON CO.CodeCli = CL.CodeCli
+                WHERE CL.NoPays = F.NoPays
+                GROUP BY CL.CodeCli,CL.Societe,P.PaysFR
+                ORDER BY 4 DESC,3,2,1;
+            </code></pre>
+            <h5>Deuxième indicateur</h5>
+            <p>Nous cherchons à savoir le nombre de client dans chaque pays. Cela nous permettra de savoir dans
+                quel pays faut-il concentrer les fournisseurs pour limiter les coups écologiques du au trajet effectuer.<br>
+                Nous avons obtenu le resultat suivant :</p>
+            <table class="ex2table">
+                <thead>
+                <tr>
+                    <th>PaysFR</th>
+                    <th>UE</th>
+                    <th>Nb_Client</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>France</td>
+                    <td>Membre</td>
+                    <td>44</td>
+                </tr>
+                </tbody>
+            </table>
+            <p><br>
+                Cette requête a permis de montrer que le seul pays des clients est la France donc le but de KDou est
+                de trouver des producteurs proches de la France. <br>
+                On joint la table pay et clientele pour associé a chaque client leur pays. Nous affichons le pays s’il est
+                dans ue pour savoir s’ils sont proche de ue ou non et le nombre de client de ce pays.<br>
+                Voici le code associé :
+            </p>
+            <pre><code>
+                SELECT P.PaysFR,UE, count(*) AS Nb_Client
+                FROM Pays AS P
+                INNER JOIN Clientele AS CL ON CL.NoPays = P.NoPays
+                GROUP BY P.PaysFR,UE
+                ORDER BY 3 DESC,1;
+            </code></pre>
+            <h5>Troisième indicateur</h5>
+            <p>On cherche à savoir le top 5 des plus gros clients de KDou. Combiné à la requête d’Alexandre elle
+                permet de savoir si les plus gros clients sont bien placés dans la liste des clients avec le même pay
+                sque leur fournisseur. Cela permet aussi d’adapter l’offre aux plus gros consommateurs.<br>
+                Nous avons obtenu le resultat suivant :</p>
+            <table class="ex2table">
+                <thead>
+                <tr>
+                    <th>CodeCli</th>
+                    <th>Societe</th>
+                    <th>Nb produit commandé</th>
+                    <th>Argent gagné</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>FAMIA</td>
+                    <td>ChefFamilla</td>
+                    <td>202</td>
+                    <td>412681.92</td>
+                </tr>
+                <tr>
+                    <td>FOLKO</td>
+                    <td>RestauToqué</td>
+                    <td>200</td>
+                    <td>402016.81</td>
+                </tr>
+                <tr>
+                    <td>CHOPS</td>
+                    <td>ChopsTang</td>
+                    <td>181</td>
+                    <td>387513.73</td>
+                </tr>
+                <tr>
+                    <td>EASTC</td>
+                    <td>Speedy plate</td>
+                    <td>132</td>
+                    <td>271438.87</td>
+                </tr>
+                <tr>
+                    <td>CENTC</td>
+                    <td>Food quartier</td>
+                    <td>96</td>
+                    <td>244895.44</td>
+                </tr>
+                </tbody>
+            </table>
+            <p><br>
+                Nous voyons que la plupart des plus gros clients de KDou sont dans la liste des clients avec le même
+                pays que le fournisseur cependant cela est choquant nous avons ici plus de 200 produits commandés
+                pour un client quand le max de produit commandé dans un même pays est 18. Cette requête nous a
+                permis de voir que la quantité de commande dans le même pays est extrêmement petit par rapport
+                au nombre de produit commandé.<br>
+                On joint chaque client avec leur commande et leur produit. Nous regroupons par chaque société et
+                on compte le nombre de produit que le client achète et les chiffre d’affaire obtenue.<br>
+                Voici le code associé :
+            </p>
+            <pre><code>
+                SELECT TOP 5 CL.CodeCli,CL.Societe, count(*) AS [Nb produit commandé],ROUND(SUM(DC.Quantité*(PR.CoutAchat*CA.CoefMarge)*(1-DC.[Remise (%)]/100)),2) AS [Argent gagné]
+                FROM Clientele AS CL
+                INNER JOIN ( Commande AS CO
+                INNER JOIN ( DetailCommande AS DC
+                INNER JOIN (( Produit AS PR
+                INNER JOIN Categorie AS CA ON PR.CodeCateg = CA.CodeCateg)
+                INNER JOIN Fournisseur AS F ON PR.NoFour = F.NoFour ) ON DC.[Réf produit] = PR.RefProd ) ON
+                CO.[N° commande] = DC.[N° commande] ) ON CO.CodeCli = CL.CodeCli
+                GROUP BY CL.CodeCli,CL.Societe
+                ORDER BY 4 DESC, 3 , 2 , 1;
+            </code></pre>
+            <h5>Quatrième indicateur</h5>
+            <p>On cherche le top 10 des produits les plus vendu. Cela permet de voir d’où viennent les produits les
+                plus vendu.<br>
+                Nous avons obtenu le resultat suivant :</p>
+            <div class="image">
+                <img src="assets/Image/plus_vendu.png" alt="Tableau des nombre de produit avec le même pays client fournisseur" >
+            </div>
+            <p><br>
+                Bien que peu de produit français soit vendu pour chaque client, nous voyons que 2 produits français
+                sont dans le top 5. Nous remarquons aussi une répartition plus forte des produits venant de UE dans
+                la première moitié et inversement dans la 2eme mais nous trouvons quand même une égalité en
+                termes de nombre de produit venant d’UE et hors UE. L’objectif de KDou est que dans ce top 10 qu’il
+                est que des produits venant de UE et majoritairement de France pour réduire leur impact écologique.<br>
+                La requête affiche les 10 produits les plus achetés avec leur nom, le pays du fournisseur et s’il fait partie de l’UE.
+                Elle compte combien de fois chaque produit a été commandé, en regroupant par produit et pays.
+                Ensuite, elle trie les résultats par quantité décroissante pour ne garder que les plus populaires.<br>
+                Voici le code associé :
+            </p>
+            <pre><code>
+                SELECT TOP 10 P.RefProd, P.NomProd, PA.PaysFR,PA.UE, Count(DC.[Réf produit]) AS
+                Quantite_acheté
+                FROM ( Produit AS P INNER JOIN DetailCommande AS DC ON P.RefProd=DC.[Réf produit] )
+                INNER JOIN (Fournisseur AS F INNER JOIN Pays AS PA ON PA.NoPays=F.NoPays) ON
+                F.NoFour=P.NoFour
+                GROUP BY P.RefProd, P.NomProd, PA.PaysFR,PA.UE
+                ORDER BY 5 DESC,4,3,2,1;
+            </code></pre>
+            <h3>Etude clientèle, partenariat</h3>
+            <h5>Y a t-il des clients pilotes d’un réseau partenaire ayant autant de
+                commandes que les clients partenaires ?</h5>
+            <p> KDou étudie le partenariat entre client ce qui limite les livraisons. En cherchant si le client et son
+                partenaire ont la même quantité de livraison alors toutes les commandes sont optimisé ce qui rend
+                beaucoup plus écologique cette livraison. <br>
+                Nous avons obtenu le resultat suivant :</p>
+            <table class="ex2table">
+                <thead>
+                <tr>
+                    <th>CodeCli</th>
+                    <th>Societe</th>
+                    <th>CodeCliPart</th>
+                    <th>Nb commande</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>ISAEP</td>
+                    <td>Petite Épicerie</td>
+                    <td>NOSGK</td>
+                    <td>17</td>
+                </tr>
+                </tbody>
+            </table>
+            <p><br>
+                La requête affiche les clients avec leur client associé et le nombre de commandes.
+                Elle ne garde que les cas où le client et son associé ont le même nombre de commandes.
+                On voit ainsi rapidement quels clients ont un historique de commandes identique à celui de leur partenaire.<br>
+                Voici le code associé :
+            </p>
+            <pre><code>
+                SELECT C.CodeCli, C.Societe, C.CodeCliPart, SommeCommande1.NC1 AS [Nb commande]
+                FROM Clientele AS C INNER JOIN (
+                (SELECT CO1.CodeCli AS CC1, Count(*) AS NC1 FROM Commande AS CO1 GROUP BY CO1.CodeCli) AS SommeCommande1
+                INNER JOIN
+                (SELECT CO2.CodeCli AS CC2,Count(*) AS NC2 FROM Commande AS CO2 GROUP BY CO2.CodeCli) AS SommeCommande2
+                ON SommeCommande1.NC1 = SommeCommande2.NC2)
+                ON (SommeCommande2.CC2 = C.CodeCliPart)AND (SommeCommande1.CC1 = C.CodeCli)
+                ORDER BY 4 DESC , 1, 3, 2;
+            </code></pre>
+            <div class="links">
+                <a href="index.html">Acceuil</a>
+                <a href="conclusion.html">Conclusion</a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+<footer>
+    <div class="footer-haut">
+
+        <div class="footer-partie">
+            <h3>À propos</h3>
+            <p>Site web qui conclut le projet de base de donnée de la 1A de BUT Informatique.</p>
+        </div>
+
+        <div class="footer-partie">
+            <h3>Réseaux</h3>
+            <ul>
+                <li><a href="https://github.com/Axellerationn/BDD-HTML">GitHub</a></li>
+                <li><a href="mailto:mathis.demol@etu.u-paris.fr">Email</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bas">
+        <p>15/11/2025 — Dupouy - To - Ravithas - Demol.</p>
+    </div>
+</footer>
+</html>

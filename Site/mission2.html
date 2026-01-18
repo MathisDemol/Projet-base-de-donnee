@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE HTML/BD</title>
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">SAE HTML/BD</a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li class="actuel"><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="window">
+            <h2>Mission 2</h2>
+            <h3>Contexte de l'exploitation BDD KDou avec une interface low code:</h3>
+            <p>Dans cette seconde mission, l’objectif est de commencer à exploiter la base 
+                de données Access de l’entreprise KDou afin de produire les premières analyses 
+                utiles à la compréhension de son fonctionnement. Pour cela, nous utilisons une 
+                interface low-code, en particulier les outils de création de requêtes proposés 
+                par Access (QBE), qui permettent de concevoir des requêtes 
+                SQL sans passer directement par le code.Cette étape vise à vérifier la structure 
+                des tables, à comprendre leurs relations, puis à extraire les informations 
+                pertinentes concernant les clients, les fournisseurs, les produits et les 
+                commandes. L’utilisation du mode graphique facilite la construction et le 
+                test des requêtes, tout en assurant une compréhension progressive du modèle 
+                relationnel. L’ensemble des résultats obtenus permettra de préparer des 
+                indicateurs plus détaillés dans les missions suivantes et d’accompagner KDou 
+                dans l’analyse de son activité et de son positionnement.
+            </p>
+
+            <h3>Présentation d’indicateurs intéressants:</h3>
+            <h5>    Est-ce qu’il y a des fournisseurs sans produits au catalogue ?</h5>
+            <p>Ici KDou cherche à trouver leurs fournisseurs qui n'ont aucun produits dans le catalogue.
+            Cela permettra à KDou de les supprimer de leur base de données.<br>
+            Nous avons obtenu le resultat suivant :</p>
+            <div class="image">
+                <img src="assets/Image/Fournis_sans_p.png" alt="Tableau des fournisseurs sans produit" >
+            </div>
+            <p>
+                <br>
+                Nous pouvons voir que 3 fournisseurs n'ont pas de produits dans le catalogue
+                alors KDou pourra décider il est nécessaire de les garder dans leur base de donnée.<br>
+                Pour trouver ce resultat nous avons utiliser cette commande sql :
+            </p>
+            <pre><code>
+                SELECT F.*
+                FROM Fournisseur AS F LEFT JOIN Produit AS P ON F.NoFour = P.NoFour
+                WHERE RefProd IS NULL
+                ORDER BY 1;
+            </code></pre>
+            <h5>Quelles sont les catégories de produit vendues par les fournisseurs américains ?</h5>
+            <p>Ici KDou cherche à trouver quel type de produit les fournisseur américains vendent.
+                KDou veut se rendre plus écologique, savoir se que vend un grand pays comme les Etats Unis
+                permet de savoir si le commerce avec lui est vraiment nécessaire<br>
+                Nous avons obtenu le resultat suivant :</p>
+            <div class="image">
+                <img src="assets/Image/Cat_four_Am.png" alt="Tableau des Catégorie des fournisseurs Américains" >
+            </div>
+            <p>
+                <br>
+                Nous voyons que les fournisseurs américains ont que des produit dans 4 catégorie.
+                Ils sont donc nécessaire et ont une catalogue varier de produits<br>
+                Pour trouver ce resultat nous avons utiliser cette commande sql :
+            </p>
+            <pre><code>
+                SELECT DISTINCT Ca.CodeCateg, Ca.NomCateg
+                FROM Categorie AS Ca INNER JOIN (Produit AS P INNER JOIN Fournisseur AS F ON P.NoFour =
+                F.NoFour) ON Ca.CodeCateg = P.CodeCateg
+                WHERE F.Pays In ("USA","U.S.A.","Etats-Unis")
+                ORDER BY 1, 2;
+            </code></pre>
+
+
+            <div class="links">
+                <a href="index.html">Acceuil</a>
+                <a href="mission3.html">Mission 3</a>
+            </div>
+        </div>
+    </main>
+</body>
+<footer>
+    <div class="footer-haut">
+
+        <div class="footer-partie">
+            <h3>À propos</h3>
+            <p>Site web qui conclut le projet de base de donnée de la 1A de BUT Informatique.</p>
+        </div>
+
+        <div class="footer-partie">
+            <h3>Réseaux</h3>
+            <ul>
+                <li><a href="https://github.com/Axellerationn/BDD-HTML">GitHub</a></li>
+                <li><a href="mailto:mathis.demol@etu.u-paris.fr">Email</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bas">
+        <p>15/11/2025 — Dupouy - To - Ravithas - Demol.</p>
+    </div>
+</footer>
+</html>

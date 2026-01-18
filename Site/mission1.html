@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE HTML/BD</title>
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><a href="index.html">SAE HTML/BD</a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li class="actuel"><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="window">
+            <h2>Mission 1</h2>
+            <h3>Contexte:</h3>
+            <p>Dans la continuité du projet visant à accompagner l’entreprise KDou dans son 
+                repositionnement stratégique, cette première mission marque le point de départ 
+                de l’analyse technique des données mises à disposition. Avant toute exploitation 
+                approfondie, il était essentiel de se familiariser avec la structure et le contenu 
+                de la base de données de l’entreprise. Celle-ci regroupe l’ensemble des 
+                informations nécessaires à la gestion des activités de KDou : les clients, les 
+                fournisseurs, les produits, les commandes, ainsi que les pays et catégories 
+                associées.
+                L’objectif principal de cette mission était donc de comprendre l’organisation 
+                et la logique du modèle de données afin d’identifier les liens entre les 
+                différentes tables et de s’assurer de la cohérence des informations. Cette 
+                étape préliminaire permet d’établir une base solide pour les analyses et 
+                indicateurs qui seront développés dans les missions suivantes, tout en repérant 
+                dès à présent les éventuels problèmes de fiabilité ou d’homogénéité des données.
+            </p>
+            <h3>Bilan structuré sur l’étude des données:</h3>
+            <p>L’étude de la base de données fournie par KDou a permis d’en comprendre la 
+                structure, le contenu et les liens entre les différentes tables. Le classeur 
+                Excel mis à disposition contenait plusieurs onglets représentant les principales 
+                entités de l’entreprise : Clients, Fournisseurs, Produits, Commandes, Catégories 
+                et Pays. Chaque table joue un rôle précis dans la modélisation du fonctionnement 
+                de l’entreprise.
+            </p>
+            
+            <p>Exemples:
+                <ul class="exemples">
+                    <li>
+                        Tables “Catégories” et “Pays” : elles permettent de structurer les 
+                        informations relatives aux produits et aux fournisseurs. La table 
+                        “Catégories” aide à classer les produits selon leur type (épicerie 
+                        sucrée, salée, etc.), tandis que la table “Pays” facilite la gestion 
+                        des origines des fournisseurs. Cela permet notamment de savoir quels 
+                        types de produits proviennent d’Espagne ou d’autres pays européens.
+                    </li>
+                    <li>
+                        Table “Produits” : chaque produit est décrit par un identifiant, 
+                        un nom, une catégorie, un prix et un fournisseur. Cette table est 
+                        essentielle pour l’étude de l’offre commerciale. Les requêtes effectuées 
+                        ont permis d’identifier les produits dont le prix est compris entre 
+                        100 € et 250 €, ainsi que ceux provenant des Pays-Bas. Ces recherches 
+                        illustrent la diversité de la gamme et permettent de mieux comprendre 
+                        la structure tarifaire des produits proposés
+                    </li>
+                    <li>
+                        Table “Fournisseurs” : elle contient les données des partenaires 
+                        internationaux de KDou, avec leur identifiant, nom, fonction du contact, 
+                        pays et adresse. Cette table permet de mesurer la diversité géographique 
+                        des fournisseurs. Par exemple, l’analyse a montré qu’Andrew Wilson exerce 
+                        une fonction de responsable commercial, et qu’un certain nombre de 
+                        fournisseurs sont basés en Europe, tandis que d’autres proviennent de 
+                        pays hors Union Européenne.
+                    </li>
+                </ul>
+            </p>
+
+            <p>Nous avons également révélé certains problèmes de cohérence et anomalies :
+                <ul class="exemples">
+                    <li>
+                        Des doublons ont été observés dans certaines données, notamment sur 
+                        les noms de villes (exemple : “Lille” et “Lillle”).
+                    </li>
+                    <li>
+                        Certaines incohérences entre les colonnes ont également été relevées, 
+                        notamment entre les informations de commande et celles des produits ou 
+                        des clients, ce qui pourrait nuire à la fiabilité des futures analyses.
+                    </li>
+                </ul>
+            </p>
+            <p>Dans l’ensemble, cette étude a permis de comprendre la structure 
+                relationnelle de la base de données de KDou, mais aussi d’en mesurer les limites. 
+                Les données sont globalement pertinentes et bien organisées, mais elles 
+                présentent des erreurs de cohérence et de qualité qui devront être corrigées 
+                pour garantir des analyses fiables.
+            </p>
+            <h3>Perspective d’amélioration et conclusion:</h3>
+            <p>L’étude de la base de données de KDou montre qu’elle est globalement exploitable, 
+                mais nécessite plusieurs ajustements pour garantir des analyses fiables. 
+                Un nettoyage des informations est indispensable pour corriger les doublons, 
+                les erreurs de saisie et les incohérences relevées, en particulier sur les 
+                villes, les commandes et certains fournisseurs. La mise en place de règles de 
+                saisie plus strictes ainsi qu’une meilleure normalisation des tables, notamment 
+                celles liées aux pays et aux contacts fournisseurs, renforcerait la cohérence de 
+                l’ensemble. Améliorer la traçabilité des commandes permettrait également d’éviter 
+                les anomalies signalées par certains clients. Cette première mission a ainsi posé 
+                les bases nécessaires pour la suite du projet : elle offre une vision claire des 
+                données disponibles et des améliorations à mener avant de pouvoir produire des 
+                indicateurs fiables dans les missions suivantes.
+            </p>
+
+            <div class="links">
+                <a href="index.html">Acceuil</a>
+                <a href="mission2.html">Mission 2</a>
+            </div>
+        </div>
+    </main>
+</body>
+<footer>
+    <div class="footer-haut">
+
+        <div class="footer-partie">
+            <h3>À propos</h3>
+            <p>Site web qui conclut le projet de base de donnée de la 1A de BUT Informatique.</p>
+        </div>
+
+        <div class="footer-partie">
+            <h3>Réseaux</h3>
+            <ul>
+                <li><a href="https://github.com/Axellerationn/BDD-HTML">GitHub</a></li>
+                <li><a href="mailto:mathis.demol@etu.u-paris.fr">Email</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bas">
+        <p>15/11/2025 — Dupouy - To - Ravithas - Demol.</p>
+    </div>
+</footer>
+</html>
